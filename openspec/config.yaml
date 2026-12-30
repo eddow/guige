@@ -1,0 +1,42 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
+
+context: |
+  Agent-Workspace-Specification.md is the product reference. Preserve open
+  decisions until a change explicitly resolves them.
+  Use pnpm workspaces, strict TypeScript and ESM. Keep shared contracts
+  portable across Electron and PWA hosts. Apps compose platform adapters.
+  Share the Svelte 5 shell. Isolate generated ArrowJS views behind a scoped
+  bridge. Keep virtual workspace files independent of repository packages.
+  Capacities own domain integrations. The host enforces grants and binds
+  credentials. Reuse existing integrations through adapters where possible.

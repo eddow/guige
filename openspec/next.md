@@ -1,0 +1,8 @@
+- define-core-contracts
+- introduce-capacity-sdk
+- introduce-runtime
+- introduce-shell
+- introduce-desktop
+- introduce-pwa
+- introduce-sandbox
+- introduce-filesystem-capacity
