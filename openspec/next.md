@@ -4,11 +4,17 @@
 - introduce-shell
 - introduce-console
 - introduce-pwa
+- introduce-workspace-journal
+- introduce-agent-memory
+- introduce-user-instructions
+- introduce-rolling-context
+- introduce-memory-inspector
+- introduce-global-memory
 
 ## Not proposed
 
-- introduce-openrouter-provider
 - introduce-browser-persistence
+- introduce-openrouter-provider
 - introduce-virtual-workspace
 - introduce-reactive-data
 - introduce-sandbox
