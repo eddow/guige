@@ -1,0 +1,29 @@
+{
+	"name": "@guige/runtime",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"description": "Portable in-memory conversation runtime and deterministic mock provider for GuiGE.",
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"import": "./src/index.ts"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"src",
+		"dist"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"typecheck": "tsc -p tsconfig.json"
+	},
+	"dependencies": {
+		"@guige/core": "workspace:*"
+	},
+	"devDependencies": {
+		"@guige/tsconfig": "workspace:*",
+		"typescript": "^6.0.3"
+	}
+}

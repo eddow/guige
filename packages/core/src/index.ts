@@ -99,6 +99,138 @@ export type AgentEvent<T extends JsonValue = JsonValue> = {
 	readonly correlationId?: string
 }
 
+export type TurnOutcome = 'completed' | 'interrupted' | 'failed'
+
+export type MessageAcceptedPayload = {
+	readonly messageId: string
+	readonly text: string
+	readonly queued: boolean
+}
+
+export type TurnStartedPayload = {
+	readonly messageId: string
+}
+
+export type ReplyDeltaPayload = {
+	readonly messageId: string
+	readonly text: string
+}
+
+export type ReplyEndedPayload = {
+	readonly messageId: string
+	readonly outcome: TurnOutcome
+	readonly error?: string
+}
+
+export type RuntimeStatusPayload = {
+	readonly status: RuntimeStatus
+}
+
+export type ConversationEventName =
+	'message.accepted' | 'turn.started' | 'reply.delta' | 'reply.ended' | 'runtime.status'
+
+export type MessageAcceptedEvent = AgentEvent<MessageAcceptedPayload> & {
+	readonly source: 'human'
+	readonly name: 'message.accepted'
+}
+
+export type TurnStartedEvent = AgentEvent<TurnStartedPayload> & {
+	readonly source: 'system'
+	readonly name: 'turn.started'
+}
+
+export type ReplyDeltaEvent = AgentEvent<ReplyDeltaPayload> & {
+	readonly source: 'system'
+	readonly name: 'reply.delta'
+}
+
+export type ReplyEndedEvent = AgentEvent<ReplyEndedPayload> & {
+	readonly source: 'system'
+	readonly name: 'reply.ended'
+}
+
+export type RuntimeStatusEvent = AgentEvent<RuntimeStatusPayload> & {
+	readonly source: 'system'
+	readonly name: 'runtime.status'
+}
+
+export type ConversationEvent =
+	MessageAcceptedEvent | TurnStartedEvent | ReplyDeltaEvent | ReplyEndedEvent | RuntimeStatusEvent
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function hasEnvelope(
+	event: unknown,
+	source: EventSource,
+	name: ConversationEventName
+): event is AgentEvent {
+	if (!isRecord(event)) return false
+	if (typeof event.id !== 'string') return false
+	if (typeof event.sequence !== 'number' || !Number.isFinite(event.sequence)) return false
+	if (typeof event.timestamp !== 'string') return false
+	if (event.source !== source) return false
+	if (event.name !== name) return false
+	if ('correlationId' in event && event.correlationId !== undefined) {
+		if (typeof event.correlationId !== 'string') return false
+	}
+	return isRecord(event.payload)
+}
+
+const runtimeStatuses: readonly RuntimeStatus[] = ['idle', 'running', 'waiting', 'paused', 'failed']
+
+const turnOutcomes: readonly TurnOutcome[] = ['completed', 'interrupted', 'failed']
+
+export function isMessageAcceptedEvent(event: unknown): event is MessageAcceptedEvent {
+	if (!hasEnvelope(event, 'human', 'message.accepted')) return false
+	const payload = event.payload as Record<string, unknown>
+	return (
+		typeof payload.messageId === 'string' &&
+		typeof payload.text === 'string' &&
+		typeof payload.queued === 'boolean'
+	)
+}
+
+export function isTurnStartedEvent(event: unknown): event is TurnStartedEvent {
+	if (!hasEnvelope(event, 'system', 'turn.started')) return false
+	return typeof (event.payload as Record<string, unknown>).messageId === 'string'
+}
+
+export function isReplyDeltaEvent(event: unknown): event is ReplyDeltaEvent {
+	if (!hasEnvelope(event, 'system', 'reply.delta')) return false
+	const payload = event.payload as Record<string, unknown>
+	return typeof payload.messageId === 'string' && typeof payload.text === 'string'
+}
+
+export function isReplyEndedEvent(event: unknown): event is ReplyEndedEvent {
+	if (!hasEnvelope(event, 'system', 'reply.ended')) return false
+	const payload = event.payload as Record<string, unknown>
+	if (typeof payload.messageId !== 'string') return false
+	if (typeof payload.outcome !== 'string') return false
+	if (!turnOutcomes.includes(payload.outcome as TurnOutcome)) return false
+	if (payload.error !== undefined && typeof payload.error !== 'string') return false
+	return true
+}
+
+export function isRuntimeStatusEvent(event: unknown): event is RuntimeStatusEvent {
+	if (!hasEnvelope(event, 'system', 'runtime.status')) return false
+	const payload = event.payload as Record<string, unknown>
+	return (
+		typeof payload.status === 'string' && runtimeStatuses.includes(payload.status as RuntimeStatus)
+	)
+}
+
+export function isConversationEvent(event: unknown): event is ConversationEvent {
+	return (
+		isMessageAcceptedEvent(event) ||
+		isTurnStartedEvent(event) ||
+		isReplyDeltaEvent(event) ||
+		isReplyEndedEvent(event) ||
+		isRuntimeStatusEvent(event)
+	)
+}
+
 export type AgentEventListener = (event: AgentEvent) => void
 export type Unsubscribe = () => void
 

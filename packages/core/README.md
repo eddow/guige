@@ -1,6 +1,6 @@
 # @guige/core
 
-Portable TypeScript contracts shared by GuiGE hosts, runtimes, adapters and browser shells. The package exports types only, targets ES2023 without Node or DOM ambient globals, and uses JSON-compatible payloads so local and remote transports can share the same examples.
+Portable TypeScript contracts and runtime guards shared by GuiGE hosts, runtimes, adapters and browser shells. The package exports portable types and event guards, targets ES2023 without Node or DOM ambient globals, and uses JSON-compatible payloads so local and remote transports can share the same examples.
 
 ## Runtime requests and transport
 
@@ -34,6 +34,36 @@ async function sendAndSubscribe(transport: RuntimeTransport): Promise<void> {
 ```
 
 `stop`, `resume` and `inspect` are members of the same `RuntimeRequest` discriminated union. Every reply carries both `workspaceId` and `requestId`; failures carry a `code` and `message`. Event timestamps may be equal, so use `sequence` for ordering and replay.
+
+## Conversation events
+
+`ConversationEvent` is a discriminated union of the five conversation lifecycle events:
+
+| Variant | Source | Name | Payload |
+| --- | --- | --- | --- |
+| `MessageAcceptedEvent` | `human` | `message.accepted` | `{ messageId, text, queued }` |
+| `TurnStartedEvent` | `system` | `turn.started` | `{ messageId }` |
+| `ReplyDeltaEvent` | `system` | `reply.delta` | `{ messageId, text }` |
+| `ReplyEndedEvent` | `system` | `reply.ended` | `{ messageId, outcome, error? }` |
+| `RuntimeStatusEvent` | `system` | `runtime.status` | `{ status }` |
+
+`TurnOutcome` is `completed`, `interrupted` or `failed`. A submit `requestId` is carried as `correlationId` throughout the turn. The accepted user `messageId` is distinct from the single assistant `messageId` shared by `turn.started`, `reply.delta` and `reply.ended`.
+
+Use the guards `isMessageAcceptedEvent`, `isTurnStartedEvent`, `isReplyDeltaEvent`, `isReplyEndedEvent`, `isRuntimeStatusEvent` and `isConversationEvent` at wire boundaries; they validate the envelope and reject malformed payloads.
+
+```ts
+import {
+	isConversationEvent,
+	isReplyDeltaEvent,
+	type AgentEvent,
+} from '@guige/core'
+
+function inspectEvent(event: AgentEvent): string | undefined {
+	if (!isConversationEvent(event)) return undefined
+	if (isReplyDeltaEvent(event)) return event.payload.text
+	return event.name
+}
+```
 
 ## Persistence and mailbox
 

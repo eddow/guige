@@ -20,6 +20,7 @@
 	"devDependencies": {
 		"@biomejs/biome": "2.6.12",
 		"@guige/core": "workspace:*",
+		"@guige/runtime": "workspace:*",
 		"@guige/tsconfig": "workspace:*",
 		"@types/node": "^26.6.12",
 		"typescript": "^6.0.3",
