@@ -178,7 +178,10 @@ importers:
       '@biomejs/biome':
         specifier: 2.6.12
         version: 2.6.12
-      '@guiboros/tsconfig':
+      '@guige/core':
+        specifier: workspace:*
+        version: link:packages/core
+      '@guige/tsconfig':
         specifier: workspace:*
         version: link:tooling/typescript
       '@types/node':
@@ -193,6 +196,15 @@ importers:
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12))
+
+  packages/core:
+    devDependencies:
+      '@guige/tsconfig':
+        specifier: workspace:*
+        version: link:../../tooling/typescript
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
 
   tooling/typescript:
     devDependencies:

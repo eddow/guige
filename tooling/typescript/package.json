@@ -1,9 +1,9 @@
 {
-	"name": "@guiboros/tsconfig",
+	"name": "@guige/tsconfig",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
-	"description": "Shared strict ESM TypeScript configuration for GUiBoros packages.",
+	"description": "Shared strict ESM TypeScript configuration for GuiGE packages.",
 	"exports": {
 		"./base.json": "./tsconfig.base.json",
 		"./package.json": "./package.json"

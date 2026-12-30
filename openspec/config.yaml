@@ -32,11 +32,12 @@ schema: spec-driven
 #         - Summarize the archive outcome before finishing
 
 context: |
+  GuiGE stands for GUI-generating environment. Use @guige for workspace packages.
   Agent-Workspace-Specification.md is the product reference. Preserve open
   decisions until a change explicitly resolves them.
   Use pnpm workspaces, strict TypeScript and ESM. Keep shared contracts
   portable across Electron and PWA hosts. Apps compose platform adapters.
-  Share the Svelte 5 shell. Isolate generated ArrowJS views behind a scoped
+  Use ArrowJS for the host shell and console with Tailwind CSS 4 and daisyUI 5. Isolate generated ArrowJS views behind a scoped
   bridge. Keep virtual workspace files independent of repository packages.
   Capacities own domain integrations. The host enforces grants and binds
   credentials. Reuse existing integrations through adapters where possible.

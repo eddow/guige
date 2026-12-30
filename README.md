@@ -1,6 +1,6 @@
-# GUiBoros
+# GuiGE
 
-GUiBoros is an agent workspace for building, running and reviewing applications. The product reference is [Agent-Workspace-Specification.md](./Agent-Workspace-Specification.md). This repository owns the host tooling, packages and applications; it does not contain the agent's virtual workspace files.
+GuiGE is a **GUI-generating environment**. You describe a job in the console, and an agent builds an interface for following, directing and reviewing the work. The product reference is [Agent-Workspace-Specification.md](./Agent-Workspace-Specification.md). This repository owns the host tooling, packages and applications; it does not contain the agent's virtual workspace files.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ pnpm install --frozen-lockfile
 | `capacities/*` | Domain integrations. Capacities consume the SDK and own external domain behaviour.                          |
 | `providers/*`  | Model provider adapters and provider-facing packages.                                                       |
 | `adapters/*`   | Implementations of core ports and platform integrations used by hosts.                                      |
-| `tooling/*`    | Shared build and verification tooling, including `@guiboros/tsconfig`.                                          |
+| `tooling/*`    | Shared build and verification tooling, including `@guige/tsconfig`.                                          |
 
 Internal package dependencies use the `workspace:*` protocol. A missing internal package must fail resolution instead of silently coming from a registry.
 
@@ -50,8 +50,8 @@ pnpm format:check
 Filtered checks target one package:
 
 ```sh
-pnpm --filter @guiboros/tsconfig typecheck
-pnpm --filter @guiboros/tsconfig build
+pnpm --filter @guige/tsconfig typecheck
+pnpm --filter @guige/tsconfig build
 ```
 
-The shared strict ESM TypeScript base is exported as `@guiboros/tsconfig/base.json`. It enables strict checking with an ES-only `lib` and an empty `types` list so platform globals such as Node's `process` are opt-in per package.
+The shared strict ESM TypeScript base is exported as `@guige/tsconfig/base.json`. It enables strict checking with an ES-only `lib` and an empty `types` list so platform globals such as Node's `process` are opt-in per package.

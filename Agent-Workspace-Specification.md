@@ -1,4 +1,4 @@
-# Agent workspace — product and runtime specification
+# GuiGE — GUI-generating environment — product and runtime specification
 
 **Design draft 0.1 · 30 December 2026**
 

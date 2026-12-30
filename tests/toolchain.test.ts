@@ -1,4 +1,4 @@
-import base from '@guiboros/tsconfig/base.json'
+import base from '@guige/tsconfig/base.json'
 import { describe, expect, it } from 'vitest'
 
 describe('shared TypeScript base', () => {

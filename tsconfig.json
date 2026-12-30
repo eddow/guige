@@ -1,5 +1,5 @@
 {
-	"extends": "@guiboros/tsconfig/base.json",
+	"extends": "@guige/tsconfig/base.json",
 	"compilerOptions": {
 		"types": ["node"]
 	},

@@ -2,7 +2,7 @@
 
 ## Why
 
-GUiBoros has a product draft and no build system. Independently applied changes need consistent package resolution and repeatable checks.
+GuiGE has a product draft and no build system. Independently applied changes need consistent package resolution and repeatable checks.
 
 ## What Changes
 

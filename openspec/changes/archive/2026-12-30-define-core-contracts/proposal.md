@@ -6,7 +6,7 @@ The desktop and browser shells need to communicate with a runtime that can live 
 
 ## What Changes
 
-- Add @guiboros/core with typed runtime messages, a transport interface and storage and publication interfaces.
+- Add @guige/core with typed runtime messages, a transport interface and storage and publication interfaces.
 - Supply executable contract examples and compile-time rejection tests.
 
 ## Capabilities
